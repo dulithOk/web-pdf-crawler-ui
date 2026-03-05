@@ -1,0 +1,16 @@
+version: "3.9"
+services:
+  web:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: crawler-ui-dev
+    restart: unless-stopped
+    ports:
+      - "3000:3000"
+    volumes:
+      - .:/app                        # hot-reload
+      - /app/node_modules             # prevent host override
+    environment:
+      - NODE_ENV=development
+      - WATCHPACK_POLLING=true        # needed for hot-reload in Docker
